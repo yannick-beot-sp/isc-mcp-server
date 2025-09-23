@@ -7,11 +7,20 @@
   "bin": {
     "isc-mcp-server": "out/server.js"
   },
+  "files": [
+    "out"
+  ],
+  "keywords": [
+    "typescript",
+    "ISC",
+    "MCP"
+  ],
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start-mcp-inspector": "env-cmd -- npx @modelcontextprotocol/inspector"
+    "start-mcp-inspector": "env-cmd -- npx @modelcontextprotocol/inspector",
+    "prepublish": "npm run compile"
   },
   "license": "MIT",
   "dependencies": {
