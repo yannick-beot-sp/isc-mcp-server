@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { IscMcpServer } from "./IscMcpServer.js";
 import type { IscMcpServerConfig } from "./IscMcpServerConfig.js";
 import { DefaultIscTenantManager } from "./IscTenantManager.js";
