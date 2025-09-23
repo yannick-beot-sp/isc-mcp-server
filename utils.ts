@@ -17,10 +17,8 @@ export function getVersion(): string {
     } catch (e) {
         console.error('Failed to read package.json version:', e);
     }
-    console.log(`version: ${version}`)
     return version;
 }
-
 
 export function bestMatch(tenants: ISCTenantInfo[], tenantName: string): ISCTenantInfo | undefined {
 
