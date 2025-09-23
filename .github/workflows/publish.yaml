@@ -23,7 +23,7 @@ jobs:
       - run: npm run compile
       # - run: npm publish --provenance --access public
       # No provenance for testing (private repo)
-      - run: npm publish --provenance --access public
+      - run: npm publish --access public
         if: success() && startsWith( github.ref, 'refs/tags/releases/')
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
