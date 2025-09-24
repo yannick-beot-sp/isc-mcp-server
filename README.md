@@ -39,9 +39,6 @@
   <ol>
     <li>
       <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
     </li>
     <li>
       <a href="#getting-started">Getting Started</a>
@@ -52,6 +49,7 @@
       </ul>
     </li>
     <li><a href="#usage">Usage</a></li>
+    <li><a href="#development">Development</a></li>
     <li><a href="#contributing">Contributing</a></li>
     <li><a href="#license">License</a></li>
   </ol>
@@ -138,6 +136,31 @@ It could be set "system wide" so you wouldn't need to set it in the config file.
 ```
 
 "ISC" is just an example. You can put another tool name.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- DEVELOPMENT -->
+## Development
+
+### Compile
+
+```
+npm run compile
+```
+
+or 
+
+```
+npm run watch
+```
+
+
+### Run
+
+```
+npm run start-mcp-inspector
+```
+
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
