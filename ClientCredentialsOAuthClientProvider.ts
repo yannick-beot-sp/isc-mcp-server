@@ -1,6 +1,7 @@
 import type { OAuthClientProvider } from "@modelcontextprotocol/sdk/client/auth.js";
 import type { OAuthClientInformationFull, OAuthTokens, OAuthClientMetadata, OAuthClientInformation } from "@modelcontextprotocol/sdk/shared/auth.js";
-import axios from "axios";
+import type { IscTenantManager } from "./IscTenantManager.js";
+
 
 export class ClientCredentialsOAuthClientProvider implements OAuthClientProvider {
     private _clientInformation?: OAuthClientInformationFull;
@@ -8,10 +9,9 @@ export class ClientCredentialsOAuthClientProvider implements OAuthClientProvider
     private _codeVerifier?: string;
 
     constructor(
-        private readonly _clientInfo: OAuthClientInformation,
-        private readonly _tokenUrl: string
-    ) {
-    }
+        private readonly _tenantManager: IscTenantManager,
+        private readonly _tenantId: string
+    ) { }
 
 
     get redirectUrl(): string | URL {
@@ -34,16 +34,7 @@ export class ClientCredentialsOAuthClientProvider implements OAuthClientProvider
 
     async tokens(): Promise<OAuthTokens | undefined> {
         if (this._tokens === undefined) {
-            const params = new URLSearchParams({
-                // eslint-disable-next-line @typescript-eslint/naming-convention
-                "grant_type": "client_credentials",
-                // eslint-disable-next-line @typescript-eslint/naming-convention
-                "client_id": this._clientInfo.client_id,
-                // eslint-disable-next-line @typescript-eslint/naming-convention
-                "client_secret": this._clientInfo.client_secret!,
-            });
-            const { data, status } = await axios.post(this._tokenUrl, params);
-            this._tokens = data
+            this._tokens = await this._tenantManager.getAccessToken(this._tenantId)
         }
 
         return this._tokens;

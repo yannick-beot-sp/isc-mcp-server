@@ -4,6 +4,14 @@ All notable changes to the "isc-mcp-server" package will be documented in this f
 
 This changelog is following the recommended format by [keepachangelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.0.4] - 2025-10-09
+
+### Changed
+
+- Remove logs
+- Refactoring of export
+- Refactoring of ClientCredentialsOAuthClientProvider, DefaultIscTenantManager, and IscTenantManager for integration with VSCode plugin
+
 ## [0.0.3] - 2025-09-24
 
 ### Fixed

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { IscMcpServer } from "./IscMcpServer.js";
 import type { IscMcpServerConfig } from "./IscMcpServerConfig.js";
-import { DefaultIscTenantManager } from "./IscTenantManager.js";
+import { DefaultIscTenantManager } from "./DefaultIscTenantManager.js";
 
 const DEFAULT_PORT = 3000
 

@@ -111,11 +111,6 @@ export class IscMcpServer {
     private async listTenants() {
         const tenants = await this.iscTenantManager.getTenants();
 
-
-
-
-
-
         for (const tenantInfo of tenants) {
             const tenantName = tenantInfo.tenantName
             try {
@@ -124,11 +119,8 @@ export class IscMcpServer {
                     new URL(mcpUrl),
                     {
                         authProvider: new ClientCredentialsOAuthClientProvider(
-                            {
-                                client_id: tenantInfo.clientId,
-                                client_secret: tenantInfo.clientSecret,
-                            },
-                            tenantInfo.tokenUrl)
+                            this.iscTenantManager,
+                            tenantInfo.tenantId)
                     }
                 )
                 const client = new Client(
