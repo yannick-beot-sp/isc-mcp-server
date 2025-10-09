@@ -44,6 +44,6 @@ export function bestMatch(tenants: ISCTenantInfo[], tenantName: string): ISCTena
             }
         }
     }
-    console.log(bestMatch);
+    //console.log(bestMatch);
     return bestMatch;
 }

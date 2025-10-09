@@ -12,6 +12,18 @@
       "preLaunchTask": "tsc: build - tsconfig.json",
       "outFiles": ["${workspaceFolder}/out/**/*.js"],
       "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "HTTP",
+      "program": "${workspaceFolder}/server.ts",
+      "args": [
+        "http"
+      ],
+      "preLaunchTask": "tsc: build - tsconfig.json",
+      "outFiles": ["${workspaceFolder}/out/**/*.js"],
+      "envFile": "${workspaceFolder}/.env"
     }
   ]
 }

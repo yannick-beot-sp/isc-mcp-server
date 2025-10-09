@@ -203,7 +203,7 @@ export class IscMcpServer {
                 annotations: tool.annotations
             },
                 async (args: any) => {
-                    console.log(args);
+                    // console.log(args);
                     if (needsTenant && !args.tenantName) {
                         // cf. https://www.mcpevals.io/blog/mcp-error-codes
                         throw new McpError(ErrorCode.InvalidParams, "tenantName is mandatory")

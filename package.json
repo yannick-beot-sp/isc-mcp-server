@@ -3,12 +3,13 @@
   "version": "0.0.3",
   "description": "",
   "type": "module",
-  "main": "index.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "bin": {
-    "isc-mcp-server": "out/server.js"
+    "isc-mcp-server": "dist/server.js"
   },
   "files": [
-    "out"
+    "dist"
   ],
   "keywords": [
     "typescript",
