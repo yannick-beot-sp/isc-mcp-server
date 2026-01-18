@@ -19,7 +19,9 @@
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "env-cmd vitest run IscClient.integration.test.ts",
     "start-mcp-inspector": "env-cmd -- npx @modelcontextprotocol/inspector",
     "prepublish": "npm run compile"
   },
@@ -31,7 +33,9 @@
   },
   "devDependencies": {
     "@types/node": "^24.3.0",
+    "dotenv": "^17.2.3",
     "env-cmd": "^11.0.0",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "vitest": "^4.0.17"
   }
 }
