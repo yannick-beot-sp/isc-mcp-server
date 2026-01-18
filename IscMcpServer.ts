@@ -196,19 +196,22 @@ export class IscMcpServer {
             },
                 async (args: any) => {
                     // console.log(args);
-                    if (needsTenant && !args.tenantName) {
-                        // cf. https://www.mcpevals.io/blog/mcp-error-codes
-                        throw new McpError(ErrorCode.InvalidParams, "tenantName is mandatory")
-                    }
 
-                    let client = this.clients.get(tenantInfoArr[0]?.tenantName!)
+
+                    let client: Client | undefined = undefined;
                     if (needsTenant) {
+                        if (!args.tenantName) {
+                            // cf. https://www.mcpevals.io/blog/mcp-error-codes
+                            throw new McpError(ErrorCode.InvalidParams, "tenantName is mandatory")
+                        }
                         const requestedTenantInfo = bestMatch(tenantInfoArr, args.tenantName)
                         if (requestedTenantInfo === undefined) {
                             throw new Error(`Could not find a tenant in the configuration for [${args.tenantName}]`);
 
                         }
                         client = this.clients.get(requestedTenantInfo.tenantName)
+                    } else {
+                        client = this.clients.get(tenantInfoArr[0]?.tenantName!)
                     }
 
                     return await client?.callTool({
